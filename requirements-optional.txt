@@ -1,0 +1,11 @@
+# ===== OPTIONAL dependencies: in-browser microphone recording =====
+# These are NOT required to run the app. The app works with file upload +
+# example audio. Install only if you want the microphone recording feature.
+#
+# NOTE: `av` ships a ~29MB wheel that often fails to download on slow/unstable
+#       networks. If `pip install av` fails, download the wheel manually from
+#       https://pypi.org/project/av/#files and install it with:
+#           pip install path\to\av-xxx.whl
+#       then install streamlit-webrtc.
+streamlit-webrtc>=0.47
+av>=11.0

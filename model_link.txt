@@ -1,0 +1,46 @@
+# ============================================================
+#  Pretrained Model Download Links
+#  (Do NOT bundle model files in the submission package.
+#   Use these public links to obtain the models.)
+# ============================================================
+
+1. Pretrained transcription model - Spotify Basic Pitch (used by the app)
+   Repo:        https://github.com/spotify/basic-pitch
+   PyPI:        `pip install basic-pitch`
+   Model paper: "Lightweight and accurate transformer for instrument-to-MIDI
+                transcription", Donahue et al., ISMIR 2022.
+   License:     Apache-2.0
+   Weights are auto-downloaded to a local cache on first run.
+
+2. Alternative pretrained model - ByteDance Piano Transcription
+   Repo:        https://github.com/bytedance/piano_transcription
+   HuggingFace: https://huggingface.co/qiuqiangkong/piano_transcription
+   License:     MIT  (trained on MAESTRO)
+   (Not used by the app by default; cited as a reference pretrained baseline
+    in the report's model comparison.)
+
+3. From-scratch trained baseline (this project)
+   A lightweight CNN (onset + frame heads) trained on a MAESTRO MIDI subset.
+   Public repository: https://huggingface.co/qhsopqp/IERG4320project
+   Direct checkpoint: https://huggingface.co/qhsopqp/IERG4320project/resolve/main/model.pt
+   Also uploaded in the same repository: config.json, history.json, model_final.pt.
+   Do NOT bundle model files in the submission ZIP.
+   Training script: source_code/training/train.py
+   License:     MIT
+
+------------------------------------------------------------
+Datasets (for training / evaluation only, NOT bundled):
+------------------------------------------------------------
+- MAESTRO v3.0.0 (MIDI and Audio Edited for Realistic ORchestrated Music)
+  MIDI-only subset (used by this project for reproducible training data):
+  https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0-midi.zip
+  Full dataset (audio + midi, ~120 GB):
+  https://magenta.github.io/maestro-wave/
+  License: CC BY-NC-SA 4.0
+
+- MAPS (piano transcription, optional real-audio evaluation)
+  http://www.tsi.telecom-paristech.fr/aao/en/2010/07/07/maps-database-a-piano-database-for-multipitch-estimation-and-automatic-transcription-of-music/
+
+- Sheet-music rendering: pure-Python verovio + svglib + reportlab + PyMuPDF
+  (pip install verovio svglib reportlab pymupdf); MuseScore 4 / LilyPond are
+  optional CLI fallbacks: https://musescore.org/ , https://lilypond.org/
